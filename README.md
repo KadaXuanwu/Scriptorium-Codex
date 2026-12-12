@@ -3,7 +3,7 @@
 A provider plugin for [Scriptorium](https://github.com/KadaXuanwu/Scriptorium): it runs the queue's workers on
 OpenAI's Codex CLI (`codex`) with a ChatGPT plan.
 
-**Status: its hooks work with the real tool. No whole ticket has run through it yet.** Checked on 2026-12-12 against
+**Status: its hooks work with the real tool, and one small ticket has run through it, from the queue to its merged pull request.** Checked on 2026-12-12 against
 codex-cli 0.177.3 on Windows with a ChatGPT Plus plan ([Proven and not](#proven-and-not)). A worker runs on Codex when
 its account is a Codex account, beside workers on another coding tool in the same project (Scriptorium's
 `docs/QUEUE.md`, Settings, `accounts.<name>.provider`).
@@ -90,17 +90,20 @@ Proven with codex-cli 0.177.3 on Windows, a ChatGPT Plus plan, on 2026-12-12:
 - The probe: the 5 hours and the week of a signed-in login, and the refusal of a signed-out folder; and the plugin
   loaded by Scriptorium's own loader, with its `models.json` checked and the probe run by the base.
 - A model the plan lacks, in the program's own words.
+- A whole ticket of size S on GPT-6 Luna, from a worker's logon task, on 2026-12-12: the run read the ticket, edited
+  the README, ran the checks, pushed and opened its pull request in 11 minutes, and the merger merged it. Its log
+  showed one Windows PowerShell trap: a `gh --jq` filter with `"OWNER"` inside lost its double quotes on the way to
+  `gh`, three times.
 
 Not proven:
 
-1. A whole ticket from the queue to its merged pull request.
-2. The plan's usage limit in a run: the wordings are from the program's own strings.
-3. A run held at the limit and resumed after the reset.
-4. The page's sign-in of a new account, and an account folder with no `config.toml` (the owner's has
+1. The plan's usage limit in a run: the wordings are from the program's own strings.
+2. A run held at the limit and resumed after the reset.
+3. The page's sign-in of a new account, and an account folder with no `config.toml` (the owner's has
    `[windows] sandbox = "elevated"`).
-5. A worker started from the logon task. Every run so far had an empty input, and `codex exec` reads its input
-   when it is a pipe: a worker whose input is a pipe that never closes would wait for ever.
-6. macOS and Linux, and PowerShell 7 outside this repo's CI.
+4. A worker on macOS or Linux, whose input may be a pipe: `codex exec` reads its input when it is one, and a pipe
+   that never closes would make it wait for ever. On Windows the logon task's worker ran fine.
+5. macOS and Linux, and PowerShell 7 outside this repo's CI.
 
 ## Test
 
