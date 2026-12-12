@@ -9,11 +9,12 @@ context: read it in step 2.
 
 **One shell.** On Windows your shell is Windows PowerShell (One shell): chain commands with `;`, never with `&&`.
 
-**The sandbox.** Your commands run inside a sandbox that cannot write to `.git` and has no network. So run every `git`
-command that writes (`add`, `commit`, `checkout`, `rebase`, `push`, `fetch`, `pull`, `stash`) and every `gh` command
-with escalated permissions from the start, with a one-line reason: in the sandbox it fails and costs a turn. `git
-status`, `git diff` and `git log` run inside it. Codex's reviewer answers each request with nobody there. When it
-says no, do not ask again for the same command: find another way, or end the run and say what was refused.
+**The sandbox.** Your commands run inside a sandbox that can write to your checkout and its `.git`, has no network
+and reaches no stored credential. So `git add`, `commit`, `rebase` and the other local git commands run inside it.
+Run every `gh` command and git's network commands (`push`, `fetch`, `pull`, `ls-remote`) with escalated permissions
+from the start, with a one-line reason: in the sandbox they fail and cost a turn. Codex's reviewer answers each
+request with nobody there. When it says no, do not ask again for the same command: find another way, or end the run
+and say what was refused.
 
 A command that the sandbox refuses ("Access is denied", "Permission denied", a socket "forbidden by its access
 permissions"), such as a build tool or the Unity CLI, runs again with escalated permissions, alone in its call.

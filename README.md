@@ -38,10 +38,10 @@ its account is a Codex account, beside workers on another coding tool in the sam
 | Hook | What |
 | ---- | ---- |
 | `GetCommand` | `codex exec --json` with the model, its effort, the sandbox, the reviewer and the compact size as `-c` settings; `codex exec resume <session>` for a held one |
-| `ReadRun` | The run's end from its log: the session (the `thread_id`), whether it ended, its error and why (not signed in, a model the plan lacks, the plan's usage limit, no work done), its last message, and the numbers for the history |
+| `ReadRun` | The run's end from its log: the session (the `thread_id`), whether it ended, its error and why (a model the plan lacks, the plan's usage limit, no work done), its last message, and the numbers for the history |
 | `GetProbe` | Runs `probe.ps1`: asks `codex app-server` for the plan's rate limits and the account. It asks the model nothing, so it costs no usage |
 | `ReadProbe` | The 5 hours and the week from the probe's answer, and a login that cannot read them |
-| `GetLogin` | The login's email and plan from the folder's `auth.json`, with no process started |
+| `GetLogin` | The login's email and plan from the folder's `auth.json`, with no process started. A folder with no sign-in counts as signed out: a run there would print its error only to its errors, and its log would have no end |
 | `SignIn`, `ReadSignIn` | `codex login` for the account's folder. It starts a sign-in server on localhost and prints the link, which the page shows. Open it in a browser on the same PC |
 | `SignOut` | `codex logout` for an account's own folder; never the command-line login |
 | `ReadStep` | The command a run starts (without the shell around it), the files it edits, its MCP or web calls |
@@ -82,9 +82,11 @@ Proven with codex-cli 0.177.3 on Windows, a ChatGPT Plus plan, on 2026-12-12:
 
 - A run's log: the session, the commands, the last message, the turn's usage.
 - A resume with `exec resume` and a new prompt: the same session id.
-- Through the plugin's hooks: a run that wrote a file, committed it inside the sandbox, ran `gh api user` and
-  `git ls-remote` on a private repo with escalated permissions, which the reviewer allowed; then its resume.
-- The probe: the 5 hours and the week of a signed-in login, and the refusal of a signed-out folder.
+- Through the plugin's hooks, with the playbook's sandbox rule in the prompt and a space in the checkout's path: a run
+  that wrote a file and committed it inside the sandbox, with no request, then ran `gh api user` and `git ls-remote`
+  on a private repo with escalated permissions, which the reviewer allowed; then its resume.
+- The probe: the 5 hours and the week of a signed-in login, and the refusal of a signed-out folder; and the plugin
+  loaded by Scriptorium's own loader, with its `models.json` checked and the probe run by the base.
 - A model the plan lacks, in the program's own words.
 
 Not proven:
@@ -94,7 +96,8 @@ Not proven:
 3. A run held at the limit and resumed after the reset.
 4. The page's sign-in of a new account, and an account folder with no `config.toml` (the owner's has
    `[windows] sandbox = "elevated"`).
-5. A worker started from the logon task: the plugin's own tests ran from a terminal.
+5. A worker started from the logon task. Every run so far had an empty input, and `codex exec` reads its input
+   when it is a pipe: a worker whose input is a pipe that never closes would wait for ever.
 6. macOS and Linux, and PowerShell 7 outside this repo's CI.
 
 ## Test
