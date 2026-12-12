@@ -19,12 +19,14 @@ its account is a Codex account, beside workers on another coding tool in the sam
 
 ## Use it
 
-1. Add the plugin to one project's `scriptorium.json`, after its other plugins. Until Scriptorium lists it by name,
-   with its source:
+1. Add the plugin to one project's `scriptorium.json`, after its other plugins:
 
    ```json
-   "codex": { "source": "https://github.com/KadaXuanwu/Scriptorium-Codex" }
+   "codex": {}
    ```
+
+   Scriptorium lists the plugin by name. A Scriptorium from before that needs the source in the entry:
+   `{ "source": "https://github.com/KadaXuanwu/Scriptorium-Codex" }`.
 
 2. Run Scriptorium's `setup.ps1` for that project again. It installs the plugin, and the workers of every project on
    the PC can then run on it.
