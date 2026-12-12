@@ -8,6 +8,10 @@ in another repository (`PLAYBOOK-repo.md`), this repo's rules file is in an adde
 context: read it in step 2.
 
 **One shell.** On Windows your shell is Windows PowerShell (One shell): chain commands with `;`, never with `&&`.
+Windows PowerShell drops a double quote inside an argument to a program, so a `gh --jq` filter or a `git` argument
+with `"` in it reaches the program broken. Filter `gh` output in PowerShell instead (`gh api ... | ConvertFrom-Json |
+Where-Object { $_.author_association -eq 'OWNER' }`), and put a text with double quotes in a file that the command
+reads (`--body-file`, `-F`).
 
 **The sandbox.** Your commands run inside a sandbox that can write to your checkout and its `.git`, has no network
 and reaches no stored credential. So `git add`, `commit`, `rebase` and the other local git commands run inside it.
