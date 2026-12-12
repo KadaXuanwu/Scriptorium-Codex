@@ -1,0 +1,13 @@
+{
+    "name": "codex",
+    "title": "Scriptorium for Codex",
+    "version": "0.1.0",
+    "api": 1,
+    "description": "Runs the workers on OpenAI's Codex CLI with a ChatGPT plan: its models, its usage windows and its sign-in.",
+    "requires": ["codex"],
+    "provider": true,
+    "skills": ".agents/skills",
+    "card": "card.svg",
+    "color": "#10A37F",
+    "icon": "icon.svg"
+}

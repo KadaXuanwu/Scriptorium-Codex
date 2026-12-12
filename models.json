@@ -1,0 +1,22 @@
+{
+  "updated": "2026-12-12",
+  "models": {
+    "gpt-6.3-astra": { "title": "GPT-6.3 Astra", "effort": "medium" },
+    "gpt-6.2-sol": { "title": "GPT-6.2 Sol", "effort": "medium" },
+    "gpt-6-luna": { "title": "GPT-6 Luna", "effort": "medium" }
+  },
+  "efforts": ["low", "medium", "high", "xhigh", "max"],
+  "effort": "medium",
+  "complexities": {
+    "low": { "models": ["gpt-6-luna@medium"] },
+    "medium": { "models": ["gpt-6.3-astra@medium"] },
+    "high": { "models": ["gpt-6.3-astra@high"] },
+    "design": { "models": ["gpt-6.3-astra@xhigh"] }
+  },
+  "compactAt": 200000,
+  "compactRange": [50000, 250000],
+  "windows": {
+    "five_hour": { "title": "5 hours", "seconds": 18000, "stopAt": 0.98 },
+    "week": { "title": "Week", "seconds": 604800, "keep": true }
+  }
+}
